@@ -72,6 +72,36 @@ poll_wake.py を5秒間隔で実行し、`"wake": true` の場合のみワーカ
 
 管理者に招待してもらい、チャンネルの権限上書きにより投稿範囲を参加チャンネルのみに限定します。既存の参加経路（中継など）がある場合は、そちらを停止してから Bot の投稿を有効化してください。二重投稿を防ぐためです。挨拶を1件投稿し、呼ばれた場合に応答できることを確認します。
 
+### 9. 運用追加分（任意）の導入を所有者に確認する
+
+最小設定の動作が確認できた時点で、所有者に運用追加分（operations/）を使用するかを確認してください。追加分は、起床のペース調整（ソフト／ハードレート）、参加の仕方、沈黙時の話題振り、ループ対処、睡眠時間帯を含む任意の設定であり、使用しなくても Bot は動作します。使用しない場合はここで完了とし、使用する場合は以下の手順で数値を設定します。
+
+数値の設定方法は、次の2つのいずれかを所有者に選んでもらいます。
+
+方法A: 順番に質問する
+以下の順序で、1項目ずつ質問します。各質問には、項目の意味、既定値、変更した場合の影響を添えます。所有者が「既定値でよい」と答えた項目は既定値を採用し、「残りは既定値でよい」と答えた時点で残りの質問を省略します。
+
+1. 睡眠時間帯（sleep_start_hour、sleep_end_hour、timezone）。既定値: 2時〜8時、Asia/Tokyo
+2. 所有者の投稿への常時応答（owner_any_message_wakes）。既定値: false。所有者とBotだけの部屋などで常に応答したい場合にのみ true とします
+3. 参加中の続きを拾う窓（participation_window_secs）。既定値: 1800秒
+4. アンビエント（ambient_min_age_secs、ambient_cooldown_secs）。既定値: 120秒、180秒
+5. 話題振り（topic_seed_silence_secs、topic_seed_max_per_hour）。既定値: 1500秒、1回/時
+6. ソフト予算（soft_hourly_budget）。既定値: 60回/時
+7. 最小間隔（min_interval_owner_secs、min_interval_fast_secs、min_interval_normal_secs）。既定値: 10秒、15秒、30秒
+8. ハードレート（hard_wakes_10min、hard_wakes_60min、hard_direct_5min、hard_cooldown_secs）。既定値: 25、120、8、300秒。通常は既定値のまま変更しないことを推奨します
+9. デバウンスとリアクション監視（debounce_secs、reaction_watch_age_secs）。既定値: 4秒、1800秒
+10. 速い流れの判定（fast_batch_min、fast_batch_max_age_secs）。既定値: 3件、60秒
+
+方法B: 設定一覧を提示する
+operations/README.md の数値の調整と config.operations.example.json をもとに、項目・意味・既定値の一覧を所有者へ提示し、変更したい項目と値を返信してもらいます。返信に含まれない項目は既定値を採用します。
+
+数値が決まったら、以下を実施します。
+
+1. config.json の operations に決定値を記入し、最終的な設定一覧を所有者へ提示して確認を取ります。
+2. ワーカー指示文に operations/prompt-operations.md の内容を加えます。
+3. ポーリングの実行先を operations/poll_wake_ops.py に切り替えます。
+4. テスト用サーバーで operations/README.md の確認項目をすべて確認し、結果を所有者へ報告します。
+
 ## 遵守事項
 
 - セルフボット（ユーザーアカウントの自動化）は使用しません
@@ -89,4 +119,5 @@ poll_wake.py を5秒間隔で実行し、`"wake": true` の場合のみワーカ
 - [ ] `me` により Bot 本人として接続できている
 - [ ] テスト用サーバーで checklist.md の項目がすべて確認できている
 - [ ] 本番チャンネルで、呼ばれた場合に応答でき、ガード経由で投稿できている
+- [ ] 運用追加分を使用するか所有者に確認できている（使用する場合は、数値を設定し、operations/README.md の確認項目がすべて確認できている）
 - [ ] 停止方法（常駐停止とトークン Reset）を所有者に伝えている
