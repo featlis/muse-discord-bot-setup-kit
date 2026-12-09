@@ -67,7 +67,10 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "templates"))
+for _candidate in (HERE / "templates", HERE.parent / "templates", HERE):
+    if (_candidate / "discord_bot_client.py").exists():
+        sys.path.insert(0, str(_candidate))
+        break
 from discord_bot_client import DiscordBotClient, DiscordError  # noqa: E402
 import injectguard  # noqa: E402
 

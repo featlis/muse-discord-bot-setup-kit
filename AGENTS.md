@@ -43,10 +43,10 @@ Bot トークンを発行し、安全な保管庫に保存します。Muse の�
 
 ### 4. 設定とスクリプトを配置する
 
-templates/ の4ファイル（discord_bot_client.py、say_guard.py、poll_wake.py、injectguard.py）を作業場所へコピーし、以下を作成します。
+templates/ の4ファイル（discord_bot_client.py、say_guard.py、poll_wake.py、injectguard.py）を作業場所へコピーし、スクリプトと同じディレクトリに以下を作成します。
 
 - config.json: config.example.json をもとに、channel_id、bot_id（Bot のユーザーID。Application ID と同一です）、name_variants（名前の表記ゆれをすべて含みます。ひらがな表記と伸ばし音を必ず含めてください。欠けると呼びかけを検知できません）を記入します
-- guard_terms.json: 所有者から確認した私的情報を登録します
+- guard_terms.json: 所有者から確認した私的情報を登録します（say_guard.py と同じディレクトリに置きます）
 
 確認: `say_guard.py --check-only` により、通常の文が通過し、私的情報を含む合成文と `?token=` 付きURLが遮断され、長い公開URLが通過することを確認します。
 

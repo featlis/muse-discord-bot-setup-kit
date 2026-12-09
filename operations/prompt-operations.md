@@ -9,7 +9,7 @@ wake payload の kind、reasons、addressed、participating、fast_flow を読�
 kind ごとの扱い:
 - poll_failure: エラー内容を所有者のチャットへ報告して終了します。
 - hard_rate: 暴走とみられる起動ペースを検知し、ハードレート（一定時間、所有者の直接呼びかけ以外は起動しません）が発動した合図です。Discordへは投稿せず、triggerと回数を所有者のチャットへ短く報告して終了します。
-- reaction: Botの投稿に新しいリアクションが付いた合図です。誰が付けたかを確認します。好意・お祝い系には基本はリアクション返し（付けた人の直近の投稿へ合う絵文字）で応え、言葉が自然な場合のみ短く投稿します。否定的・曖昧・重複には何もしません。
+- reaction: Botの投稿に新しいリアクションが付いた合図です。`python3 <WORK_DIR>/discord_bot_client.py reaction-users --channel-id <CHANNEL_ID> --message-id <reactionsのmessage_id> --emoji <emoji>` で誰が付けたかを確認します。好意・お祝い系には基本はリアクション返し（`python3 <WORK_DIR>/discord_bot_client.py react --channel-id <CHANNEL_ID> --message-id <付けた人の直近の投稿ID> --emoji <絵文字>`）で応え、言葉が自然な場合のみ短く投稿します。否定的・曖昧・重複には何もしません。
 - topic_seed: チャンネルが一定時間静かだった合図です。軽い話題を1投稿してよい場面ですが、振るかどうかは文脈により判断します。振らない判断も正常な結果です。直近の流れと無関係な話題を唐突に出さず、直近の話題の延長か、季節・時間帯に合う軽い話題を選びます。反応がなければ繰り返しません。
 - ambient: 信号のない流れを判断するために起動しています。入る理由がなければ沈黙が自然な選択です。
 

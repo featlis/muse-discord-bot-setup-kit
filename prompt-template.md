@@ -18,6 +18,14 @@ Discord Bot（<BOT_NAME>）が「<SERVER_NAME>」の #<CHANNEL_NAME>（channel <
    - 投稿は必ずガードスクリプトを経由します。リプライは宛先が曖昧な場合、少し前の特定の投稿へ答える場合、引用しないと伝わらない場合、情報やリンクを渡す場合に使用します。それ以外は通常投稿とします。ガードで遮断された場合は文を直して1回のみ再試行します。
    - 投稿前に直近の投稿を再確認し、流れが変わっていた場合は合わせます。
    - メンションは送信しません。投稿は指定チャンネルのみに限ります。
+
+使用するコマンド（<WORK_DIR> はスクリプトを配置した作業ディレクトリです）:
+- 投稿・編集: 引数JSONファイルを作成し、`python3 <WORK_DIR>/say_guard.py --arguments-file <json>` を実行します。JSONは通常投稿では {"channel_id":"<CHANNEL_ID>","content":"..."}、リプライ時は "reply_to":"<対象メッセージID>" を加え、添付時は "attachment":"<ファイルパス>"、自身の投稿の編集時は "edit_message_id":"<メッセージID>" を加えます。結果が {"ok": false, "blocked": true} の場合は投稿されていません。
+- 文脈の読み取り: `python3 <WORK_DIR>/discord_bot_client.py messages --channel-id <CHANNEL_ID> --limit 20`
+- チャンネル一覧: `python3 <WORK_DIR>/discord_bot_client.py channels --guild-id <GUILD_ID>`
+- リアクションを付けた人の確認: `python3 <WORK_DIR>/discord_bot_client.py reaction-users --channel-id <CHANNEL_ID> --message-id <メッセージID> --emoji <絵文字>`
+- リアクションを付ける: `python3 <WORK_DIR>/discord_bot_client.py react --channel-id <CHANNEL_ID> --message-id <メッセージID> --emoji <絵文字>`
+- クライアントの送信・編集を直接呼び出しません。投稿と編集は必ず say_guard.py を経由します。
 6. 報告: エラー時は所有者のチャットへ報告します。それ以外は報告しません。公開確認が必要な場合は手順4の報告を優先します。
 
 絶対条件:

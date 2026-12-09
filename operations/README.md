@@ -12,8 +12,8 @@
 
 1. 最小設定（../AGENTS.md）の手順を完了し、最小版で動作を確認します。
 2. 所有者に本追加分を使用するかを確認します。使用する場合は、数値の設定方法として「順番に質問する」か「設定一覧を提示する」かを選んでもらいます。質問の順序と既定値は ../AGENTS.md の手順9に記載しています。設定一覧を提示する場合は、下記「数値の調整」と `config.operations.example.json` をもとに項目・意味・既定値の一覧を提示し、変更したい項目と値を返信してもらいます。返信に含まれない項目は既定値を採用します。
-3. 決定した数値を `config.json` の `operations` に記入し、最終的な設定一覧を所有者へ提示して確認を取ります。
-4. `poll_wake_ops.py` を `templates/` と同じ作業場所に配置します（`discord_bot_client.py` と `injectguard.py` を `../templates` から読み込みます。配置を変える場合はスクリプト冒頭のパスを調整してください）。
+3. 決定した数値を、最小設定で作成した `config.json` の `operations` に記入し（設定ファイルは1つに統合します。`config.operations.example.json` が統合後の形です）、最終的な設定一覧を所有者へ提示して確認を取ります。
+4. `poll_wake_ops.py` を、最小設定のスクリプト（discord_bot_client.py 等）と同じディレクトリに配置します。クライアントと injectguard は、同じディレクトリ、直下の templates/、1つ上の templates/ の順に探します。
 5. ワーカー指示文に `prompt-operations.md` の内容を加えます。
 6. ポーリングの実行先を `poll_wake_ops.py` に切り替えます。状態ファイルは `state_ops.json`、参加状態は `participation.json`（ワーカーが投稿後に更新します）です。
 7. テスト用サーバーで、下記「確認項目」をすべて確認してから本番へ導入します。
