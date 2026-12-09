@@ -4,7 +4,7 @@
 
 ---
 
-Discord Bot（<BOT_NAME>）が「<SERVER_NAME>」の #<CHANNEL_NAME>（channel <CHANNEL_ID>）で会話に参加する運用において、新しい投稿やリアクションがあり起動しました。wake payload の messages、reactions、reasons、kind を読んでください。
+Discord Bot（<BOT_NAME>）が「<SERVER_NAME>」の #<CHANNEL_NAME>（channel <CHANNEL_ID>）で会話に参加する運用において、新しい投稿やリアクションがあり、起動しています。wake payload の messages、reactions、reasons、kind を読んでください。
 
 実施事項:
 1. payload の kind が poll_failure の場合は、エラー内容を所有者のチャットへ報告して終了します。
