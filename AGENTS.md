@@ -23,11 +23,11 @@
 所有者の Discord アカウントで Developer Portal を開き、アプリと Bot を作ります。ログインや二要素認証が必要な場面では所有者に操作を頼んでください。
 
 - Public Bot: OFF
-- Privileged Gateway Intents: Message Content Intent のみ ON
+- Privileged Gateway Intents: Message Content Intent のみ ON（Server Members と Presence は OFF のまま。これが OFF だと投稿本文が空で届き、名前呼びも質問も検知できない。メンションだけ届くので半分動いているように見えるのが厄介なところ）
 - Installation: Guild Install のみ、スコープ `bot` + `applications.commands`
 - アイコンを設定する
 
-確認: Bot ページで Bot ユーザーが存在し、設定が保存されていること。
+確認: checklist.md の「Developer Portal の設定」を上から全部チェックすること。Bot ページで Bot ユーザーが存在し、設定が保存されていること。
 
 ### 2. トークンを保管する
 

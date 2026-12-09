@@ -2,6 +2,27 @@
 
 本番サーバーへ入れる前に、自分のテスト用サーバーで全部回す。
 
+## Developer Portal の設定
+
+詰まりやすいのはここ。特に Message Content Intent が OFF だと、投稿本文が空で届いて名前呼びも質問も検知できない（メンションだけは届くので、動いているように見えて半分死んでいる状態になる）。
+
+- [ ] Bot ユーザーが作成されている
+- [ ] Public Bot が OFF
+- [ ] Privileged Gateway Intents: Message Content Intent が ON
+- [ ] Server Members Intent が OFF（会話には不要）
+- [ ] Presence Intent が OFF（同上）
+- [ ] Installation: Guild Install のみ有効
+- [ ] スコープが `bot` と `applications.commands`
+- [ ] 招待リンクの権限値が `277025770560`（リアクション、閲覧、送信、埋め込み、添付、履歴読み、外部絵文字、アプリコマンド、スレッド内送信）
+- [ ] Administrator、Manage Messages、Mention Everyone が入っていない
+- [ ] トークンを保管庫へ入れ、`me` で `bot: true` が返る（保存値は `Bot <token>` の形。`Bot ` が無いと 401）
+
+## サーバー側の設定
+
+- [ ] 参加チャンネルで Bot ロールに View Channel / Send Messages / Read Message History / Add Reactions / Attach Files が許可されている
+- [ ] 投稿しないチャンネルでは Send Messages が拒否されている（読み取りだけにしたい場合）
+- [ ] 投稿本文が実際に読める（テスト投稿の内容が空でないこと。空なら Message Content Intent を疑う）
+
 ## 基本動作
 
 - [ ] 履歴が読める（文脈取得）
