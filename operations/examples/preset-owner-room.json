@@ -1,0 +1,33 @@
+{
+  "channel_id": "<CHANNEL_ID>",
+  "bot_id": "<BOT_USER_ID>",
+  "owner_id": "<OWNER_USER_ID>",
+  "name_variants": [
+    "<BOT_NAME>",
+    "<BOT_NAME_HIRAGANA>"
+  ],
+  "operations": {
+    "participation_window_secs": 3600,
+    "ambient_min_age_secs": 120,
+    "ambient_cooldown_secs": 180,
+    "debounce_secs": 4,
+    "reaction_watch_age_secs": 1800,
+    "soft_hourly_budget": 60,
+    "hard_wakes_10min": 25,
+    "hard_wakes_60min": 120,
+    "hard_direct_5min": 8,
+    "hard_cooldown_secs": 300,
+    "min_interval_owner_secs": 10,
+    "min_interval_fast_secs": 15,
+    "min_interval_normal_secs": 30,
+    "fast_batch_min": 3,
+    "fast_batch_max_age_secs": 60,
+    "topic_seed_silence_secs": 1200,
+    "topic_seed_max_per_hour": 2,
+    "sleep_start_hour": 2,
+    "sleep_end_hour": 8,
+    "timezone": "Asia/Tokyo",
+    "owner_any_message_wakes": true,
+    "failure_wake_threshold": 10
+  }
+}

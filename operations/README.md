@@ -6,6 +6,7 @@
 
 - `poll_wake_ops.py`: 起床判定スクリプト。最小版 `templates/poll_wake.py` の置き換えとして使用します
 - `config.operations.example.json`: 設定例。コア項目（channel_id、bot_id、name_variants、owner_id）と `operations` オブジェクトを含みます
+- `examples/`: 部屋の性格に合わせた設定プリセット（標準、静かな部屋、活発な部屋、所有者との部屋）。近いものを選んで調整する出発点として使用します
 - `prompt-operations.md`: ワーカー指示文への追加分
 
 ## 導入手順
